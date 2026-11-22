@@ -1,0 +1,49 @@
+# 블로그(APLY TIMES) 최신글 3개를 회사소개 페이지에 반영한다.
+# 6시간마다 RSS를 읽어 _data/blog_latest.json이 바뀌었을 때만 커밋 → GitHub Pages가 다시 빌드한다.
+# 바로 반영하려면 GitHub 저장소 Actions 탭에서 이 워크플로를 "Run workflow"로 실행한다.
+name: 블로그 최신글 갱신
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: blog-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: RSS에서 최신글 읽기
+        run: python3 _scripts/fetch_blog_feed.py
+
+      - name: 바뀌었으면 커밋
+        id: commit
+        run: |
+          if git diff --quiet -- _data/blog_latest.json; then
+            echo "변경 없음"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/blog_latest.json
+          git commit -m "블로그 최신글 갱신"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # 봇 커밋으로 Pages 빌드가 시작되지 않는 경우를 대비해 빌드를 한 번 더 요청한다
+      - name: Pages 빌드 요청
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
