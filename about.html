@@ -490,6 +490,48 @@ last_modified: 2026-10-21
   </div>
 </section>
 
+<!-- 블로그 최신글: _data/blog_latest.json 사용. GitHub Actions(blog-feed.yml)가 블로그 RSS에서 6시간마다 갱신 -->
+{% assign blog_posts = site.data.blog_latest.items %}
+{% if blog_posts and blog_posts.size > 0 %}
+<style>
+  .blog-card { color: inherit; text-decoration: none; border: 1px solid #e5e5e5; transition: box-shadow .2s ease, transform .2s ease; }
+  .blog-card:hover { color: inherit; text-decoration: none; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); transform: translateY(-2px); }
+  .blog-card-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #151515; }
+  .blog-card-thumb-empty { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; letter-spacing: .05em; }
+  .blog-card .card-body { padding: 1.25rem; }
+</style>
+<section class="separator-top" id="blog-latest">
+  <div class="container">
+    <div class="row align-items-end mb-4">
+      <div class="col">
+        <h2 class="h4 font-weight-bold mb-1">APLY TIMES 최신글</h2>
+        <p class="mb-0">어플라이 블로그의 새 소식과 인사이트</p>
+      </div>
+      <div class="col-auto">
+        <a href="https://blog.aply.biz/" target="_blank" rel="noopener">블로그 전체 보기 <i class="icon-arrow-right2"></i></a>
+      </div>
+    </div>
+    <div class="row">
+      {% for post in blog_posts %}
+      <div class="col-md-4 mb-4">
+        <a class="card blog-card h-100" href="{{ post.url | escape }}" target="_blank" rel="noopener">
+          {% if post.image != "" %}
+          <img class="blog-card-thumb" src="{{ post.image | escape }}" alt="" loading="lazy">
+          {% else %}
+          <span class="blog-card-thumb blog-card-thumb-empty">APLY TIMES</span>
+          {% endif %}
+          <span class="card-body d-block">
+            <span class="d-block small text-muted mb-2">{{ post.category | escape }} · {{ post.date }}</span>
+            <span class="d-block h6 font-weight-bold mb-0" style="word-break:keep-all;">{{ post.title | escape }}</span>
+          </span>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <!-- partners -->
 <section class="separator-top py-0">
   <div class="container">
