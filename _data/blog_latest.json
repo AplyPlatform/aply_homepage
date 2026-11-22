@@ -2,6 +2,13 @@
   "source": "https://blog.aply.biz/rss",
   "items": [
     {
+      "title": "'새마을'은 되는데 '새마을금고'는 안된다고?",
+      "url": "https://blog.aply.biz/26",
+      "date": "2026-11-22",
+      "category": "인사이트",
+      "image": ""
+    },
+    {
       "title": "QR코드가 안 찍히는 진짜 이유: '입자 크기'와 '정보량'의 비밀",
       "url": "https://blog.aply.biz/25",
       "date": "2026-10-09",
@@ -14,13 +21,6 @@
       "date": "2026-07-28",
       "category": "인사이트",
       "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "title": "카카오뱅크의 천하통일? 2026년 5월 뱅킹앱 사용 현황",
-      "url": "https://blog.aply.biz/22",
-      "date": "2026-06-28",
-      "category": "인사이트",
-      "image": ""
     }
   ]
 }
