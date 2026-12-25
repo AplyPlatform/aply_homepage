@@ -109,9 +109,9 @@ last_modified: 2026-10-21
           },
           });
 
-          swiper.on("slideChangeTransitionStart", swiper.zoom.out);
+          swiper.on("slideChangeTransitionStart", swiper.zoom.in);
           // And when transition has finished scale it up.
-          swiper.on("slideChangeTransitionEnd", swiper.zoom.in);
+          swiper.on("slideChangeTransitionEnd", swiper.zoom.out);
         });
 
         // 안드로이드에서만: 휴대폰 기울기에 따라 슬로건 그림자를 움직인다.
