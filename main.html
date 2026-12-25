@@ -12,6 +12,9 @@ last_modified: 2026-10-21
         .slogan-shadow {
           text-shadow: var(--tilt-x, 0px) calc(6px + var(--tilt-y, 0px)) 14px rgba(0, 0, 0, 0.6);
         }
+        /* 메인 슬라이드 배경: 테마 기본(1.2배→1배 축소)과 반대로 1배→1.2배 확대 (다른 페이지의 image-zoom은 그대로) */
+        .mySwiper .image-zoom { transform: scale(1); }
+        .mySwiper .swiper-slide-active .image-zoom { transform: scale(1.2); }
       </style>
       <!-- cover -->
       <section class="p-0">
@@ -108,10 +111,6 @@ last_modified: 2026-10-21
               minRation: 1
           },
           });
-
-          swiper.on("slideChangeTransitionStart", swiper.zoom.in);
-          // And when transition has finished scale it up.
-          swiper.on("slideChangeTransitionEnd", swiper.zoom.out);
         });
 
         // 안드로이드에서만: 휴대폰 기울기에 따라 슬로건 그림자를 움직인다.
