@@ -103,7 +103,15 @@ last_modified: 2026-10-21
             delay: 3500,
             disableOnInteraction: false,
             },
+          zoom: {
+              maxRatio: 1.2,
+              minRation: 1
+          },
           });
+
+          swiper.on("slideChangeTransitionStart", swiper.zoom.out);
+          // And when transition has finished scale it up.
+          swiper.on("slideChangeTransitionEnd", swiper.zoom.in);
         });
 
         // 안드로이드에서만: 휴대폰 기울기에 따라 슬로건 그림자를 움직인다.
