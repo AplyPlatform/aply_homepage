@@ -68,7 +68,7 @@ $colors: map-merge((
   "transparent-black": $transparent-black
 ), $colors);
 
-$primary:       $purple;
+$primary:       #000;  // 테마색: 검정 (style.css는 직접 치환됨)
 $secondary:     $gray-200;
 $success:       $green;
 $info:          $cyan;

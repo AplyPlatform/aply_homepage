@@ -73,6 +73,10 @@
     <link rel="stylesheet" href="assets/css/vendor.css" />
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/logo-grid.css" />
+    <style>
+      /* 본문 링크: 굵게(색은 테마 a 색=검정, hover는 #333+밑줄). 버튼형 링크는 제외 */
+      #mainContents :is(p, li, td, dd) a:not(.btn) { font-weight: 700; }
+    </style>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
   </head>
   
