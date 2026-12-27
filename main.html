@@ -10,8 +10,13 @@ last_modified: 2026-10-21
       <style>
         /* 슬로건 그림자. --tilt-x/--tilt-y는 안드로이드에서 기울기에 따라 아래 스크립트가 바꾼다 */
         .slogan-shadow {
-          text-shadow: var(--tilt-x, 0px) calc(6px + var(--tilt-y, 0px)) 14px rgba(0, 0, 0, 0.6);
+          text-shadow: var(--tilt-x, 0px) calc(6px + var(--tilt-y, 0px)) 10px rgba(0, 0, 0, 0.6);
+          letter-spacing: 8px;
         }
+        .mySwiper .lead { letter-spacing: 12px; font-size: 1.15rem; } /* "The Power of running A.I.", 테마 1.25rem의 92% */
+        /* 슬로건 크기: 테마 display-3(3.75rem / 1200px 미만 2.8125rem)의 92% */
+        .mySwiper .slogan-shadow { font-size: 3.45rem; }
+        @media (max-width: 1199.98px) { .mySwiper .slogan-shadow { font-size: 2.5875rem; } }
         /* 메인 슬라이드 배경: 테마 기본(1.2배→1배 축소)과 반대로 1배→1.2배 확대 (다른 페이지의 image-zoom은 그대로) */
         .mySwiper .image-zoom { transform: scale(1); }
         .mySwiper .swiper-slide-active .image-zoom { transform: scale(1.2); }
