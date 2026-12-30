@@ -76,6 +76,13 @@
     <style>
       /* 본문 링크: 굵게(색은 테마 a 색=검정, hover는 #333+밑줄). 버튼형 링크는 제외 */
       #mainContents :is(p, li, td, dd) a:not(.btn) { font-weight: 700; }
+      /* 상단 CI+메뉴: 데스크톱에서 화면 전체 폭에 고르게 배치. 감싼 div/ul을 contents로 풀어 로고와 메뉴가 한 줄의 같은 간격 항목이 되게 함. 모바일 햄버거 메뉴는 그대로 */
+      @media (min-width: 1200px) {
+        header .container { max-width: none; }
+        header .navbar { justify-content: space-around; }
+        header .navbar .navbar-collapse, header .navbar .navbar-nav { display: contents !important; }
+      }
+      header .navbar-nav .nav-link { font-weight: 700; }
     </style>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
   </head>
