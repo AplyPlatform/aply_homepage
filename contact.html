@@ -47,7 +47,7 @@ last_modified: 2026-10-21
               </li>
             </ul>
           </div>
-          <div class="col-md-6 py-10 pl-md-10 text-center text-md-left">
+          <div class="col-md-6 py-10 pl-md-10 text-center text-md-left order-first order-md-0">
             <i class="icon-question fs-40 text-primary mb-2" data-aos="fade-up" data-aos-delay="50"></i>
             <h5 class="font-weight-normal">상담 및 문의</h5>
             <p class="mb-4">문의 내용을 작성해주세요.</p>
@@ -83,27 +83,27 @@ last_modified: 2026-10-21
               <div class="row justify-content-center mb-4">
                 <div class="col-12">
                   <div class="form-group">
-                    <input class="form-control" type="text" name="form_contact_name" placeholder="이름" required="">
+                    <input class="form-control" type="text" name="form_contact_name" placeholder="이름" aria-label="이름" required="">
                     <p class="help-block text-danger"></p>
                   </div>
                 </div>
                 <div class="col-12">
                   <div class="form-group">
-                    <input class="form-control" type="text" name="form_contact_phone" placeholder="전화번호(-없이 입력해주세요)"
+                    <input class="form-control" type="text" name="form_contact_phone" placeholder="전화번호(-없이 입력해주세요)" aria-label="전화번호"
                       required="" pattern="\d+">
                     <p class="help-block text-danger"></p>
                   </div>
                 </div>
                 <div class="col-12">
                   <div class="form-group">
-                    <input class="form-control" type="text" name="form_contact_email" placeholder="이메일 주소" required="">
+                    <input class="form-control" type="text" name="form_contact_email" placeholder="이메일 주소" aria-label="이메일 주소" required="">
                     <p class="help-block text-danger"></p>
                   </div>
                 </div>
 
                 <div class="col-12">
                   <div class="form-group">
-                    <textarea class="form-control" name="form_contact_content" rows="7" placeholder="문의 내용"
+                    <textarea class="form-control" name="form_contact_content" rows="7" placeholder="문의 내용" aria-label="문의 내용"
                       required=""></textarea>
                     <p class="help-block text-danger"></p>
                   </div>
